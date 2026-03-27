@@ -1,4 +1,4 @@
-import { http } from './http';
+import { http } from "./http";
 
 export type Recipe = {
   id: number;
@@ -13,8 +13,13 @@ export type RecipesListResponse = {
   limit: number;
 };
 
-export async function getRecipes(params: { limit: number; skip: number }) {
-  const res = await http.get<RecipesListResponse>('/recipes', { params });
+export async function getRecipes(params: {
+  limit: number;
+  skip: number;
+  q?: string;
+}) {
+  const endpoint = params.q ? "/recipes/search" : "/recipes";
+  const res = await http.get<RecipesListResponse>(endpoint, { params });
   return res.data;
 }
 
