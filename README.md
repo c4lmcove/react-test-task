@@ -1,152 +1,54 @@
-# Frontend Live Task (90 minutes) — Recipes Explorer
+# Recipes Explorer — Frontend Live Task (90 min)
 
-## Context
-This repository contains a small React application that shows a list of recipes and a recipe details page.
+A small React app listing recipes (`/recipes`) with a details page (`/recipes/:id`).
 
-The app uses:
-- React 18
-- Redux Toolkit
-- React Router v5
-- axios
-- lodash
-- clsx / classnames
-- rc-* components (rc-menu, rc-dropdown, rc-dialog)
-- SCSS (SASS)
+**Stack:** React 19, Redux Toolkit, React Router v5, axios, lodash, clsx/classnames, rc-* (menu, dropdown, dialog), SCSS, rsbuild.
 
-API (real endpoint): DummyJSON  
-- `GET https://dummyjson.com/recipes?limit=10&skip=0`  
-- `GET https://dummyjson.com/recipes/{id}`  
+**API:** DummyJSON — `GET /recipes?limit=10&skip=0`, `GET /recipes/{id}` (`https://dummyjson.com`)
 
----
-
-## Session format
-This is a collaborative live session (~90 minutes).
-
-You may use Google and/or AI tools if you want.  
-We care about **how you reason, structure code, and explain tradeoffs**, not memorization or typing speed.
-
-Recommended flow:
-- 10 min — clarify requirements, plan
-- 60 min — implement selected improvements
-- 20 min — walkthrough, polish, discussion
-
----
+```bash
+npm install
+npm run dev
+```
 
 ## Starting point
-Already implemented:
-- `/recipes` list page with basic paging UI
-- `/recipes/:id` details page with an example `rc-dialog`
-- Redux Toolkit store and slices
-- Basic loading / error / empty states
-- Real API integration (DummyJSON)
 
-Intentionally **not implemented**:
-- URL query synchronization
-- request cancellation / stale response protection
-- real sorting behavior
-- robust search behavior decisions
-- normalized entities or caching
+Implemented: both pages, Redux store and slices, basic paging UI, an example `rc-dialog`, loading/error/empty states, real API integration.
 
-These gaps are intentional and part of the task.
-
----
+Intentionally missing (this is the task): URL query sync, request cancellation / stale-response protection, real sorting, search behavior decisions, normalized entities or caching.
 
 ## Your task
-Pick **ONE Main option** and **ONE Optional option** from the lists below.
 
-If you finish early, you may improve UX or code quality in a way you think is most valuable.
+Pick **one Main** option and **one Optional** option. If you finish early, improve UX or code quality wherever you think it matters most.
 
----
+### Main options
 
-## Main options (choose 1)
+**A — URL-driven list state.** Reflect and restore list state via query params: `q`, `page`, optionally `pageSize` and sorting.
+- URL updates as state changes; refresh restores the same state; back/forward work correctly.
 
-### Option A — URL-driven list state
-Make `/recipes` reflect and restore list state via URL query parameters:
-- `q` (search query)
-- `page`
-- (optional) `pageSize`
-- (optional) sorting fields
+**B — Async correctness for search.** Decide client- vs server-side search and handle the request lifecycle.
+- Rapid typing never shows outdated results; loading/error states stay predictable; logic lives outside UI components.
 
-**Acceptance criteria**
-- UI updates the URL when state changes
-- Page refresh restores the same state
-- Back/forward navigation works correctly
+**C — Sorting.** Implement the "Sort (TODO)" rc-* dropdown, client- or server-side.
+- Sorting visibly changes the list, is stored in Redux, and composes with paging/search.
 
----
+**D — State modeling.** Normalize recipes by id and/or cache recipe details.
+- Clear explanation of the new state shape; list and details stay consistent; no complexity beyond what this app size warrants.
 
-### Option B — Async correctness for search
-Improve search behavior so fast typing does not cause incorrect UI updates:
-- decide on client-side vs server-side search
-- handle request lifecycle correctly
-- prevent stale results from appearing
+### Optional options
 
-**Acceptance criteria**
-- Rapid input changes never show outdated results
-- Loading/error states remain predictable
-- Logic is not hidden inside UI components
+1. Page size selector (10 / 20 / 50)
+2. Better error handling and retry
+3. UI polish (skeletons, layout)
+4. Favorites (Redux-managed, optional persistence)
+5. Performance hygiene (memoized selectors, fewer rerenders)
 
----
+## Format and evaluation
 
-### Option C — Sorting implementation
-The UI contains a “Sort (TODO)” dropdown using rc-* components.
+Collaborative session, roughly 10 min planning / 60 min implementing / 20 min walkthrough. Google and AI tools are fine — we care about how you reason, structure code, and explain tradeoffs.
 
-Implement sorting either:
-- client-side (sorting loaded results), or
-- server-side (by adjusting API usage)
+We evaluate correctness and predictable UI states, Redux state modeling and separation of concerns, async reasoning and data flow, readability, and your ability to explain tradeoffs and next steps. We do **not** evaluate pixel-perfect UI, feature count, typing speed, or framework trivia.
 
-**Acceptance criteria**
-- Sorting visibly changes the list
-- Selected sort is stored in Redux state
-- Sorting works together with paging/search
+In the walkthrough, be ready to explain what you implemented and why, tradeoffs made for time, and what you'd improve next in a real project.
 
----
-
-### Option D — State modeling improvement
-Refactor Redux state to be more scalable, for example:
-- normalize recipes by id, or
-- add caching for recipe details
-
-**Acceptance criteria**
-- Clear explanation of the new state shape
-- List and details stay consistent
-- No unnecessary complexity for this app size
-
----
-
-## Optional options (choose 1)
-
-Pick one:
-1. Add a **page size selector** (10 / 20 / 50)
-2. Improve **error handling** and retry behavior
-3. Add small **UI polish** (skeletons, layout improvements)
-4. Add a **Favorites** feature (Redux-managed, optional persistence)
-5. Improve **performance hygiene** (memoized selectors, fewer rerenders)
-
----
-
-## What we evaluate
-We evaluate:
-- Correctness and predictable UI states
-- Redux state modeling and separation of concerns
-- Async reasoning and data flow
-- Code readability and maintainability
-- Ability to explain tradeoffs and next steps
-
-We do **not** evaluate:
-- pixel-perfect UI
-- number of features implemented
-- typing speed
-- framework trivia
-
----
-
-## Walkthrough discussion
-In the last part of the session, please be ready to explain:
-- what you implemented and why
-- tradeoffs you made due to time
-- what you would improve next if this were a real project
-
----
-
-## Notes
-If anything is unclear, ask questions during the session — that’s part of the evaluation.
+Ask questions during the session if anything is unclear — that's part of the evaluation.
